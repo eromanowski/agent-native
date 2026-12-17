@@ -1,7 +1,7 @@
 # Agent-Native → Federated Modules: Reconcile Report
 
-**Status:** research report (fork sync completed separately; design-system module is a follow-up PR)  
-**Date:** 2026-12-17 (drift section updated after sync)  
+**Status:** research report (fork sync completed; design-system module → [#2](https://github.com/eromanowski/agent-native/pull/2))  
+**Date:** 2026-12-17 (drift + module follow-up updated)  
 **Audience:** Eric Walter (fork owner)  
 **Sources:**
 
@@ -78,11 +78,11 @@ Added by the sync:
 
 ### Sync decision (executed)
 
-| Question               | Answer                                                                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git-safe fast-forward? | **Yes** — verified via GitHub compare (`behind_by: 0`) and local ancestry after unshallow.                                                              |
-| Executed?              | **Yes**, 2026-12-17, fast-forward only.                                                                                                                 |
-| Follow-up              | Build federated modules against the synced tree (design-system first). Preserve any still-needed pre-sync fork-only trees from git history if required. |
+| Question               | Answer                                                                                                                                                                                                                                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git-safe fast-forward? | **Yes** — verified via GitHub compare (`behind_by: 0`) and local ancestry after unshallow.                                                                                                                                                                                                          |
+| Executed?              | **Yes**, 2026-12-17, fast-forward only.                                                                                                                                                                                                                                                             |
+| Follow-up              | Design-system BoxOS-contract module: [#2](https://github.com/eromanowski/agent-native/pull/2) (`@agent-native/federated-design-system`, module id `agent-native.lib.design_system`). Hosting in BoxOS IDE is specified in that PR’s `BOXOS-HOST-SPEC.md` (no boxos-code push from this workstream). |
 
 ---
 
@@ -292,7 +292,7 @@ Sizes are engineering scope relative to this monorepo (not calendar estimates): 
 
 ### Suggested first concrete milestone
 
-After Phase 0: a **host-agnostic** build of `@agent-native/design-system-react` that (1) emits a digest + manifest compatible with BoxOS module intake docs, and (2) can be loaded from a minimal Vite host with `react` as a singleton. Defer Toolkit chat until the BoxOS `@agent-native` license/product question is settled.
+After Phase 0: [#2](https://github.com/eromanowski/agent-native/pull/2) ships `@agent-native/federated-design-system` — a digest-pinned ESM build with BoxOS-shaped `manifest.json`, React 19 singletons, and a loader-acceptance smoke. Remaining: BoxOS IDE host slice (M01/H03) per `BOXOS-HOST-SPEC.md`, plus an explicit product call on the Priority 2 `@agent-native/*` exclusion for `agent-native.lib.*`. Defer Toolkit chat until that license/product question is settled.
 
 ---
 
