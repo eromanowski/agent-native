@@ -157,7 +157,7 @@ Required fields (fail closed if missing/mismatched):
 - Editor lib modules also carry `shared` + `exports` (additive vs Priority 1 pot descriptors)
 
 Attestation: production requires a real DSSE signature verifiable with Canon/dev
-keys. Agent-native CI currently emits an **unsigned stub**
+keys. Agent-Native CI currently emits an **unsigned stub**
 (`signatures: [{ keyid: "dev-unsigned", sig: "" }]`) so shape checks pass;
 Charon must either (a) sign with the BoxOS pipeline before intake, or (b) for
 local spike only, allow a documented `dev-unsigned` trust path that never ships

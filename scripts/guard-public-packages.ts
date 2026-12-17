@@ -16,6 +16,7 @@ const workspaceOnlyPackageAllowlist = new Set([
   "@agent-native/agent-chrome-extension",
   "@agent-native/browser-control-extension-core",
   "@agent-native/docs",
+  "@agent-native/federated-design-system",
   "@agent-native/frame",
   "@agent-native/mobile-app",
   "@agent-native/code-agents-ui",

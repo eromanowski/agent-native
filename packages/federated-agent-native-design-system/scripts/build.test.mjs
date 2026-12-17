@@ -50,13 +50,7 @@ describe("@agent-native/federated-design-system build", () => {
     assert.ok(existsSync(path.join(MODULE_DIR, "css", "tokens.css")));
     assert.ok(existsSync(path.join(MODULE_DIR, "react", "button.js")));
 
-    const entry = readFileSync(path.join(MODULE_DIR, "entry.js"), "utf8");
-    assert.equal(
-      /^export \* from ["']@agent-native\//m.test(entry) &&
-        entry.trim().split("\n").length < 5,
-      false,
-    );
-
+    // Stub re-export refusal is covered by acceptModuleDir (entry size + content).
     const accept = acceptModuleDir(MODULE_DIR);
     assert.equal(accept.ok, true, accept.ok ? "" : accept.errors.join("; "));
   });
