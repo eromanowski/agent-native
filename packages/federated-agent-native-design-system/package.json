@@ -1,0 +1,33 @@
+{
+  "name": "@agent-native/federated-design-system",
+  "version": "0.244.0",
+  "private": true,
+  "description": "Additive BoxOS-style digest-pinned ESM adapter for @agent-native/design-system and @agent-native/design-system-react. Not Webpack Module Federation.",
+  "license": "MIT",
+  "files": [
+    "README.md",
+    "BOXOS-HOST-SPEC.md",
+    "scripts",
+    "src"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-self-contained.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/build.test.mjs",
+    "accept:boxos": "node scripts/boxos-loader-accept.mjs"
+  },
+  "dependencies": {
+    "@agent-native/design-system": "workspace:^",
+    "@agent-native/design-system-react": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "esbuild": "^0.28.1",
+    "typescript-7": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

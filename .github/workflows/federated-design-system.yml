@@ -1,0 +1,35 @@
+name: Federated design-system module
+
+on:
+  pull_request:
+    paths:
+      - "packages/federated-agent-native-design-system/**"
+      - "packages/design-system/**"
+      - "packages/design-system-react/**"
+      - ".github/workflows/federated-design-system.yml"
+      - ".github/actions/setup-pnpm/action.yml"
+      - "pnpm-lock.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  accept:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          install: no-scripts
+          node-version: "24"
+      - name: Build module and prove BoxOS loader acceptance
+        run: |
+          pnpm --filter @agent-native/design-system build
+          pnpm --filter @agent-native/design-system-react build
+          pnpm --filter @agent-native/federated-design-system build
+          pnpm --filter @agent-native/federated-design-system test
+          pnpm --filter @agent-native/federated-design-system accept:boxos

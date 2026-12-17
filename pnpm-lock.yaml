@@ -3506,6 +3506,31 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.12.0)(jsdom@30.1.2(@noble/hashes@2.4.0)(canvas@3.2.3))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.0))
 
+  packages/federated-agent-native-design-system:
+    dependencies:
+      '@agent-native/design-system':
+        specifier: workspace:^
+        version: link:../design-system
+      '@agent-native/design-system-react':
+        specifier: workspace:^
+        version: link:../design-system-react
+      react:
+        specifier: 19.2.7
+        version: 19.2.7
+      react-dom:
+        specifier: 19.2.7
+        version: 19.2.7(react@19.2.7)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.2.1
+        version: 24.13.2
+      esbuild:
+        specifier: ^0.28.1
+        version: 0.28.2
+      typescript-7:
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+
   packages/frame:
     dependencies:
       '@tabler/icons-react':
@@ -4701,7 +4726,7 @@ importers:
         version: 5.2.8
       '@google/genai':
         specifier: ^1.52.0
-        version: 1.52.0(@modelcontextprotocol/sdk@1.30.0(zod@4.6.7))
+        version: 1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))
       '@tabler/icons-react':
         specifier: 'catalog:'
         version: 3.44.0(react@19.2.7)
@@ -5866,7 +5891,7 @@ importers:
     dependencies:
       '@agent-native/core':
         specifier: ^0.219.0
-        version: 0.219.0(733dc8aba90458bece27834cd96424ce)
+        version: 0.219.0(8f5db89024ba9dced1e320d25b45562b)
       postgres:
         specifier: ^3.4.9
         version: 3.4.9
@@ -7690,7 +7715,7 @@ importers:
         version: 5.2.7
       '@google/genai':
         specifier: ^1.42.0
-        version: 1.52.0(@modelcontextprotocol/sdk@1.30.0(zod@4.6.7))
+        version: 1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))
       '@tabler/icons-react':
         specifier: 'catalog:'
         version: 3.44.0(react@19.2.7)
@@ -8252,9 +8277,6 @@ packages:
 
   '@agent-native/agentkit@0.219.0':
     resolution: {integrity: sha512-aMCbnImC617tDfQrEyUuSy5gbdaBILacVgnHBIVYF5jikIWqCIUyYHvQMvhNCsMYlrcjkWBL9Y7ETs3ub5Cm5w==}
-
-  '@agent-native/core-corpus@0.237.2':
-    resolution: {integrity: sha512-5zQ0tMLtisuhcVKPRvC9JaK/YfkbqhH6DxFW1tdFGT0G7PTIQ19/1/Zu2xXxEqz+8za74TA1le8J+yw+joy1RQ==}
 
   '@agent-native/core@0.219.0':
     resolution: {integrity: sha512-twQ73+RmBujEvC4O1ezowkADUK83jfMO71E7KMqBbNENWbItZfBmS1czOEtT1MVEgyZOFRtrQ0lyCQBgpSFWTA==}
@@ -11715,16 +11737,6 @@ packages:
       react:
         optional: true
       react-dom:
-        optional: true
-
-  '@modelcontextprotocol/sdk@1.30.0':
-    resolution: {integrity: sha512-xKd8OIzlqNzcqcNumGAa6g+PW2kjD5vrpcKOnfldAUPP3j7lnqMPwlTXQm8gF+UwH72z0lqaRbjr9hqGz0eITA==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      '@cfworker/json-schema': ^4.1.1
-      zod: ^3.25 || ^4.0
-    peerDependenciesMeta:
-      '@cfworker/json-schema':
         optional: true
 
   '@modelcontextprotocol/sdk@1.32.2':
@@ -25702,10 +25714,7 @@ snapshots:
       '@ag-ui/core': 0.0.59
       '@noble/hashes': 2.4.0
 
-  '@agent-native/core-corpus@0.237.2':
-    optional: true
-
-  '@agent-native/core@0.219.0(733dc8aba90458bece27834cd96424ce)':
+  '@agent-native/core@0.219.0(8f5db89024ba9dced1e320d25b45562b)':
     dependencies:
       '@agent-native/agentkit': 0.219.0
       '@agent-native/recap-cli': 0.5.88(playwright@1.63.0)
@@ -25760,7 +25769,6 @@ snapshots:
       yjs: 13.6.33
       zod: 4.6.7
     optionalDependencies:
-      '@agent-native/core-corpus': 0.237.2
       '@ai-sdk/anthropic': 3.0.86(zod@4.6.7)
       '@ai-sdk/cohere': 3.0.39(zod@4.6.7)
       '@ai-sdk/google': 3.0.152(zod@4.6.7)
@@ -28747,14 +28755,14 @@ snapshots:
 
   '@fontsource/poppins@5.2.7': {}
 
-  '@google/genai@1.52.0(@modelcontextprotocol/sdk@1.30.0(zod@4.6.7))':
+  '@google/genai@1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))':
     dependencies:
       google-auth-library: 10.7.0
       p-retry: 4.6.2
       protobufjs: 7.6.4
       ws: 8.22.0
     optionalDependencies:
-      '@modelcontextprotocol/sdk': 1.30.0(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -28763,7 +28771,6 @@ snapshots:
   '@hono/node-server@1.19.14(hono@4.12.27)':
     dependencies:
       hono: 4.12.27
-    optional: true
 
   '@hookform/resolvers@5.4.0(react-hook-form@7.80.0(react@19.2.7))':
     dependencies:
@@ -29380,29 +29387,6 @@ snapshots:
       '@modelcontextprotocol/server': 2.4.0
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
-
-  '@modelcontextprotocol/sdk@1.30.0(zod@4.6.7)':
-    dependencies:
-      '@hono/node-server': 1.19.14(hono@4.12.27)
-      ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
-      content-type: 1.0.5
-      cors: 2.8.6
-      cross-spawn: 7.0.6
-      eventsource: 3.0.7
-      eventsource-parser: 3.1.1
-      express: 5.2.1
-      express-rate-limit: 8.5.2(express@5.2.1)
-      hono: 4.12.27
-      jose: 6.2.3
-      json-schema-typed: 8.0.2
-      pkce-challenge: 5.0.1
-      raw-body: 3.0.2
-      zod: 4.6.7
-      zod-to-json-schema: 3.25.2(zod@4.6.7)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@modelcontextprotocol/sdk@1.32.2(zod@4.6.7)':
     dependencies:
@@ -37737,7 +37721,6 @@ snapshots:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
-    optional: true
 
   cose-base@1.0.3:
     dependencies:
@@ -39257,7 +39240,6 @@ snapshots:
     dependencies:
       express: 5.2.1
       ip-address: 10.2.0
-    optional: true
 
   express@5.2.1:
     dependencies:
@@ -39875,8 +39857,7 @@ snapshots:
 
   hls.js@1.6.16: {}
 
-  hono@4.12.27:
-    optional: true
+  hono@4.12.27: {}
 
   hookable@6.1.1: {}
 
@@ -40134,8 +40115,7 @@ snapshots:
 
   iobuffer@5.4.0: {}
 
-  ip-address@10.2.0:
-    optional: true
+  ip-address@10.2.0: {}
 
   ipaddr.js@1.9.1: {}
 
@@ -40442,8 +40422,7 @@ snapshots:
 
   json-schema-traverse@1.0.0: {}
 
-  json-schema-typed@8.0.2:
-    optional: true
+  json-schema-typed@8.0.2: {}
 
   json-schema@0.4.0: {}
 
@@ -46361,7 +46340,6 @@ snapshots:
   zod-to-json-schema@3.25.2(zod@4.6.7):
     dependencies:
       zod: 4.6.7
-    optional: true
 
   zod@3.25.76: {}
 

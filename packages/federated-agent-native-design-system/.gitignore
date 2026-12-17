@@ -1,0 +1,4 @@
+# Built federated module blobs (manifest, digests, ESM, CSS). Rebuild with `pnpm build`.
+dist/module/**
+!dist/module/.gitkeep
+dist/.bundle-staging/
